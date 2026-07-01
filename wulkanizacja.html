@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wulkanizacja Cieślak — Stryków | ul. Piłsudskiego 5</title>
+<meta name="description" content="Wulkanizacja Cieślak w Strykowie. Wymiana, przechowanie i naprawa ogumienia. Ul. Piłsudskiego 5, Stryków, woj. łódzkie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --asphalt:#1a1d1f;
+    --steel:#3d4347;
+    --steel-light:#5a6166;
+    --warning:#e8a317;
+    --warning-dark:#c4860d;
+    --paper:#f2efe9;
+    --paper-dim:#e8e3d8;
+    --alert:#c1432e;
+    --white:#fafafa;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--asphalt);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+
+  .hazard-strip{
+    height:14px;
+    width:100%;
+    background:repeating-linear-gradient(
+      135deg,
+      var(--asphalt) 0px, var(--asphalt) 22px,
+      var(--warning) 22px, var(--warning) 44px
+    );
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:var(--asphalt);
+    color:var(--paper);
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 12px rgba(0,0,0,0.25);
+  }
+  .nav-wrap{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:'Archivo Black',sans-serif;
+    font-size:1.3rem;
+    color:var(--warning);
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .logo span{
+    color:var(--paper);
+    font-family:'Oswald',sans-serif;
+    font-weight:500;
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+  }
+  nav ul{
+    display:flex;
+    gap:28px;
+    list-style:none;
+  }
+  nav a{
+    color:var(--paper);
+    text-decoration:none;
+    font-family:'Oswald',sans-serif;
+    font-size:0.92rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    transition:color 0.2s;
+    border-bottom:2px solid transparent;
+    padding-bottom:4px;
+  }
+  nav a:hover, nav a:focus-visible{
+    color:var(--warning);
+    border-bottom-color:var(--warning);
+  }
+  .nav-phone{
+    background:var(--warning);
+    color:var(--asphalt) !important;
+    padding:8px 16px;
+    border-radius:2px;
+    font-weight:600;
+    border-bottom:none !important;
+  }
+  .nav-phone:hover{
+    background:var(--warning-dark);
+    color:var(--asphalt) !important;
+  }
+  .burger{display:none;background:none;border:none;color:var(--paper);font-size:1.6rem;cursor:pointer;}
+
+  .nav-mobile-link{
+    color:var(--warning) !important;
+    border-bottom-color:transparent !important;
+  }
+  .nav-mobile-link:hover{
+    color:var(--warning-dark) !important;
+    border-bottom-color:var(--warning-dark) !important;
+  }
+
+  /* baner przejścia */
+  .switch-banner{
+    background:var(--alert);
+    color:#fff;
+    text-align:center;
+    padding:13px 24px;
+    font-family:'Oswald',sans-serif;
+    font-size:0.92rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .switch-banner a{
+    color:#fff;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    font-weight:600;
+  }
+  .switch-banner a:hover{opacity:0.85;}
+
+  @media (max-width:780px){
+    nav ul{
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      background:var(--asphalt);
+      flex-direction:column;
+      padding:16px 24px 24px;
+      gap:16px;
+      display:none;
+      border-top:1px solid var(--steel);
+    }
+    nav ul.open{display:flex;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--asphalt);
+    color:var(--paper);
+    position:relative;
+    padding:90px 24px 100px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-10%;
+    top:-20%;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(232,163,23,0.12) 0%, transparent 70%);
+  }
+  .tread-mark{
+    position:absolute;
+    right:-60px;
+    bottom:-60px;
+    width:340px;
+    height:340px;
+    opacity:0.08;
+  }
+  .hero-inner{
+    max-width:1200px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.8rem;
+    color:var(--warning);
+    margin-bottom:24px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--warning);
+  }
+  .hero h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    line-height:1.02;
+    max-width:780px;
+    margin:0 auto 22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--warning);
+  }
+  .hero p.lead{
+    font-size:1.15rem;
+    color:#cfcac0;
+    max-width:560px;
+    margin:0 auto 38px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:50px;
+  }
+  .btn{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    font-size:0.95rem;
+    padding:15px 30px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform 0.15s, box-shadow 0.15s;
+    border:2px solid transparent;
+  }
+  .btn-primary{
+    background:var(--warning);
+    color:var(--asphalt);
+    font-weight:600;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,163,23,0.3);}
+  .btn-ghost{
+    border-color:var(--steel-light);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{border-color:var(--paper);transform:translateY(-2px);}
+
+  .hero-stats{
+    display:flex;
+    gap:48px;
+    flex-wrap:wrap;
+    justify-content:center;
+    border-top:1px solid var(--steel);
+    padding-top:32px;
+    max-width:700px;
+    margin:0 auto;
+  }
+  .stat-num{
+    font-family:'Archivo Black',sans-serif;
+    font-size:2rem;
+    color:var(--warning);
+    display:block;
+  }
+  .stat-label{
+    font-family:'Oswald',sans-serif;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#a8a39a;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{
+    max-width:1200px;
+    margin:0 auto;
+    padding:90px 24px;
+  }
+  .section-head{
+    margin-bottom:50px;
+    max-width:620px;
+  }
+  .section-head .eyebrow{color:var(--alert);}
+  .section-head .eyebrow::before{background:var(--alert);}
+  .section-head h2{
+    font-size:clamp(1.9rem, 4vw, 2.7rem);
+    color:var(--asphalt);
+  }
+  .section-head p{
+    color:var(--steel);
+    margin-top:14px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- SERVICES / PRICING ---------- */
+  .price-table{
+    background:var(--white);
+    border:1px solid var(--paper-dim);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 4px 24px rgba(26,29,31,0.06);
+  }
+  .price-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:20px;
+    align-items:center;
+    padding:22px 28px;
+    border-bottom:1px solid var(--paper-dim);
+    transition:background 0.15s;
+  }
+  .price-row:last-child{border-bottom:none;}
+  .price-row:hover{background:var(--paper);}
+  .price-row.head{
+    background:var(--asphalt);
+    color:var(--paper);
+  }
+  .price-row.head:hover{background:var(--asphalt);}
+  .service-name{
+    font-family:'Oswald',sans-serif;
+    font-size:1.05rem;
+    font-weight:500;
+  }
+  .service-desc{
+    font-size:0.88rem;
+    color:var(--steel-light);
+    margin-top:3px;
+  }
+  .price-row.head .service-name{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;}
+  .price-tag{
+    font-family:'Archivo Black',sans-serif;
+    font-size:1.2rem;
+    color:var(--asphalt);
+    white-space:nowrap;
+  }
+  .price-row.head .price-tag{
+    font-family:'Oswald',sans-serif;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--warning);
+    font-weight:500;
+  }
+  .price-note{
+    margin-top:18px;
+    font-size:0.85rem;
+    color:var(--steel-light);
+    display:flex;
+    gap:8px;
+  }
+
+  /* ---------- INFO / CONTACT BAND ---------- */
+  .info-band{
+    background:var(--steel);
+    color:var(--paper);
+    position:relative;
+  }
+  .info-band .hazard-strip{filter:brightness(0.9);}
+  .info-grid{
+    max-width:1200px;
+    margin:0 auto;
+    padding:80px 24px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+  }
+  @media (max-width:880px){
+    .info-grid{grid-template-columns:1fr;}
+  }
+  .info-card h3{
+    font-size:1.05rem;
+    color:var(--warning);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .info-card .icon{
+    width:34px;height:34px;
+    border:2px solid var(--warning);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-size:1rem;
+  }
+  .hours-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    font-family:'Oswald',sans-serif;
+    font-size:0.95rem;
+  }
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{color:#c9c5bb;}
+  .hours-row .time{font-weight:600;}
+  .hours-row.closed .time{color:#a09c93;}
+
+  .contact-line{
+    display:block;
+    color:var(--paper);
+    text-decoration:none;
+    font-family:'Oswald',sans-serif;
+    font-size:1.4rem;
+    font-weight:600;
+    margin-bottom:8px;
+    transition:color 0.15s;
+  }
+  .contact-line:hover{color:var(--warning);}
+  .contact-sub{
+    font-size:0.88rem;
+    color:#c9c5bb;
+    margin-bottom:22px;
+  }
+  .address-block p{
+    font-size:1rem;
+    line-height:1.7;
+    color:#e3e0d8;
+  }
+  .address-block strong{color:var(--paper);}
+
+  /* ---------- MAP ---------- */
+  .map-section{
+    max-width:1200px;
+    margin:0 auto;
+    padding:90px 24px;
+  }
+  .map-wrap{
+    border:1px solid var(--paper-dim);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 4px 24px rgba(26,29,31,0.08);
+  }
+  .map-wrap iframe{
+    width:100%;
+    height:460px;
+    border:0;
+    display:block;
+    filter:saturate(1.05);
+  }
+  .map-footer{
+    background:var(--white);
+    padding:20px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    border-top:1px solid var(--paper-dim);
+  }
+  .map-footer a{
+    color:var(--alert);
+    text-decoration:none;
+    font-family:'Oswald',sans-serif;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    font-weight:600;
+  }
+  .map-footer a:hover{text-decoration:underline;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--asphalt);
+    color:#a8a39a;
+    text-align:center;
+    padding:36px 24px;
+    font-size:0.85rem;
+  }
+  footer strong{color:var(--paper);}
+
+  /* ---------- A11Y ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--warning);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hazard-strip"></div>
+  <div class="nav-wrap">
+    <div class="logo">CIEŚLAK<span>WULKANIZACJA</span></div>
+    <nav>
+      <ul id="navList">
+        <li><a href="#usterki">Cennik</a></li>
+        <li><a href="#kontakt">Godziny</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="mobilna.html" class="nav-mobile-link">🚐 Mobilna wulkanizacja</a></li>
+        <li><a href="tel:+48602444077" class="nav-phone">602-444-077</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="switch-banner">
+  🚐 Potrzebujesz pomocy na autostradzie lub drodze? &nbsp;<a href="mobilna.html">Sprawdź Mobilną Wulkanizację →</a>
+</div>
+
+<section class="hero">
+  <svg class="tread-mark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" stroke="#e8a317" stroke-width="3"/>
+    <circle cx="100" cy="100" r="70" stroke="#e8a317" stroke-width="3"/>
+    <circle cx="100" cy="100" r="40" stroke="#e8a317" stroke-width="3"/>
+    <line x1="100" y1="5" x2="100" y2="195" stroke="#e8a317" stroke-width="3"/>
+    <line x1="5" y1="100" x2="195" y2="100" stroke="#e8a317" stroke-width="3"/>
+    <line x1="32" y1="32" x2="168" y2="168" stroke="#e8a317" stroke-width="3"/>
+    <line x1="168" y1="32" x2="32" y2="168" stroke="#e8a317" stroke-width="3"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">Stryków · ul. Piłsudskiego 5</div>
+    <h1>Koło się<br>kręci, my <em>łatamy</em><br>przekładki.</h1>
+    <p class="lead">Wulkanizacja Cieślak — sezonowa wymiana, naprawa i przechowanie ogumienia dla mieszkańców Strykowa i okolic.</p>
+    <div class="hero-actions">
+      <a href="tel:+48602444077" class="btn btn-primary">📞 Zadzwoń: 602-444-077</a>
+      <a href="#mapa" class="btn btn-ghost">Zobacz na mapie</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">Pon–Pt</span>
+        <span class="stat-label">7:00 – 17:00</span>
+      </div>
+      <div>
+        <span class="stat-num">Sob</span>
+        <span class="stat-label">9:00 – 14:00</span>
+      </div>
+      <div>
+        <span class="stat-num">5</span>
+        <span class="stat-label">ul. Piłsudskiego, Stryków</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="usterki">
+  <div class="section-head">
+    <div class="eyebrow">Cennik</div>
+    <h2>Przykładowe ceny przekładek</h2>
+    <p>Ceny orientacyjne — dokładny koszt zależy od rozmiaru felgi i stanu ogumienia. Ostateczną wycenę podajemy telefonicznie lub na miejscu.</p>
+  </div>
+
+  <div class="price-table">
+    <div class="price-row head">
+      <div class="service-name">Usługa</div>
+      <div class="price-tag">Cena</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Przekładka sezonowa — felgi stalowe (13"–15")</div>
+        <div class="service-desc">Demontaż, montaż, wyważenie 4 kół</div>
+      </div>
+      <div class="price-tag">od 100 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Przekładka sezonowa — felgi aluminiowe (16"–18")</div>
+        <div class="service-desc">Demontaż, montaż, wyważenie 4 kół</div>
+      </div>
+      <div class="price-tag">od 140 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Przekładka SUV / Van (19"+)</div>
+        <div class="service-desc">Demontaż, montaż, wyważenie 4 kół</div>
+      </div>
+      <div class="price-tag">od 180 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Wymiana opon na nowe (bez felg)</div>
+        <div class="service-desc">Demontaż starej, montaż nowej, wyważenie — za komplet</div>
+      </div>
+      <div class="price-tag">od 160 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Naprawa przebicia / wulkanizacja dętki lub bezdętki</div>
+        <div class="service-desc">Łatka lub grzybek, w zależności od uszkodzenia</div>
+      </div>
+      <div class="price-tag">od 40 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Wyważenie koła (1 szt.)</div>
+        <div class="service-desc">Bez demontażu z auta</div>
+      </div>
+      <div class="price-tag">od 20 zł</div>
+    </div>
+    <div class="price-row">
+      <div>
+        <div class="service-name">Sezonowe przechowanie ogumienia</div>
+        <div class="service-desc">Komplet 4 kół, okres do 6 miesięcy</div>
+      </div>
+      <div class="price-tag">od 120 zł</div>
+    </div>
+  </div>
+  <p class="price-note">⚠ Ceny przykładowe — przed publikacją strony zastąp je aktualnym, realnym cennikiem warsztatu.</p>
+</section>
+
+<div class="info-band" id="kontakt">
+  <div class="hazard-strip"></div>
+  <div class="info-grid">
+
+    <div class="info-card">
+      <h3><span class="icon">⏱</span>Godziny otwarcia</h3>
+      <div class="hours-row">
+        <span class="day">Poniedziałek – Piątek</span>
+        <span class="time">7:00 – 17:00</span>
+      </div>
+      <div class="hours-row">
+        <span class="day">Sobota</span>
+        <span class="time">9:00 – 14:00</span>
+      </div>
+      <div class="hours-row closed">
+        <span class="day">Niedziela</span>
+        <span class="time">Zamknięte</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3><span class="icon">📞</span>Kontakt</h3>
+      <a href="tel:+48602444077" class="contact-line">602-444-077</a>
+      <div class="contact-sub">Zadzwoń, aby umówić wizytę lub zapytać o cenę</div>
+    </div>
+
+    <div class="info-card address-block">
+      <h3><span class="icon">📍</span>Adres</h3>
+      <p><strong>Wulkanizacja Cieślak</strong><br>
+      ul. Piłsudskiego 5<br>
+      95-010 Stryków<br>
+      woj. łódzkie</p>
+    </div>
+
+  </div>
+</div>
+
+<section class="map-section" id="mapa">
+  <div class="section-head">
+    <div class="eyebrow">Dojazd</div>
+    <h2>Znajdź nas na mapie</h2>
+    <p>Jesteśmy przy ul. Piłsudskiego 5 w Strykowie — łatwy dojazd i miejsce do parkowania przy warsztacie.</p>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps?q=Pi%C5%82sudskiego+5,+Stryk%C3%B3w&t=k&z=17&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mapa satelitarna — Wulkanizacja Cieślak, ul. Piłsudskiego 5, Stryków">
+    </iframe>
+    <div class="map-footer">
+      <span>ul. Piłsudskiego 5, Stryków, woj. łódzkie</span>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Pi%C5%82sudskiego+5,+Stryk%C3%B3w" target="_blank" rel="noopener">Wyznacz trasę →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Wulkanizacja Cieślak</strong> — ul. Piłsudskiego 5, Stryków, woj. łódzkie · tel. 602-444-077</p>
+  <p style="margin-top:6px;">© 2026. Wszystkie ceny mają charakter przykładowy.</p>
+</footer>
+
+<script>
+  const burger = document.getElementById('burgerBtn');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const isOpen = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  navList.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navList.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
